@@ -164,7 +164,7 @@ struct OldProfileNotice: View {
       HStack(spacing: 14) {
         Button("Install the New Profile…") { model.installNewProfile() }
           .buttonStyle(.borderedProminent)
-        Link("Read more on GitHub", destination: URL(string: "https://github.com/omlahore/RemoveMacAI/issues/109")!)
+        Link("Read more on GitHub", destination: URL(string: "https://github.com/doxy35301-pixel/RemoveMacAI-free-pro#a-macos-update-stops-partway-through-its-download")!)
           .font(.callout)
       }
     }
