@@ -2,19 +2,29 @@
 
 [English](README.md) | 简体中文
 
-> **Fork 说明：** 本仓库是 [omlahore/RemoveMacAI](https://github.com/omlahore/RemoveMacAI)（MIT 许可）的非官方分支。本分支已解锁 Pro 功能，无需许可证密钥或订阅。这里没有预编译的安装包，请[从源码构建](#安装)。如果你想使用官方版本或支持原作者，请前往上游仓库。
+> **Fork 说明：** 本仓库是 [omlahore/RemoveMacAI](https://github.com/omlahore/RemoveMacAI)（MIT 许可）的非官方分支。本分支已解锁 Pro 功能，无需许可证密钥或订阅。预编译的应用包发布在 [Releases](https://github.com/doxy35301-pixel/RemoveMacAI-free-pro/releases/latest) 页面，也可以[从源码构建](#从源码构建本分支)。如果你想使用官方版本或支持原作者，请前往上游仓库。
 
 关闭 Mac 上的 Apple Intelligence，并删除它下载的模型。每项更改在执行前都会先列给你看，之后也都可以撤销。应用免费、开源，界面支持简体中文。
 
 <p align="center">
-  <b>本分支已解锁 Pro。</b>无需密钥或订阅，请<a href="#安装">从源码构建</a>应用。
+  <b>本分支已解锁 Pro。</b>无需密钥或订阅，请<a href="#下载应用本分支">下载最新应用</a>或<a href="#从源码构建本分支">从源码构建</a>。
 </p>
 
 ## 安装
 
-### 从源码构建
+### 下载应用（本分支）
 
-本分支不提供预编译的二进制。克隆仓库后构建应用：
+预编译的应用包发布在 [Releases](https://github.com/doxy35301-pixel/RemoveMacAI-free-pro/releases/latest) 页面，仅支持 arm64，使用 ad-hoc 签名。下载 zip 后把应用移到“应用程序”：
+
+```sh
+unzip RemoveMacAI-*-arm64.zip
+ditto RemoveMacAI.app /Applications/RemoveMacAI.app
+open /Applications/RemoveMacAI.app
+```
+
+### 从源码构建（本分支）
+
+克隆仓库后构建应用：
 
 ```sh
 git clone https://github.com/doxy35301-pixel/RemoveMacAI-free-pro.git
@@ -26,7 +36,7 @@ open /Applications/RemoveMacAI.app
 
 只安装 Command Line Tools 也能构建：`Sources/removemacai/StateShim.swift` 提供了 `LocalState` 属性包装器，因此不需要完整 Xcode 里的 `SwiftUIMacros` 编译器插件。
 
-应用使用 ad-hoc 签名，未经 Apple 公证。第一次打开时如果 macOS 提示无法验证，请打开“系统设置” › “隐私与安全”，向下滚动并点击“仍要打开”。知识图谱检查需要在“系统设置” › “隐私与安全” › “完全磁盘访问权限”中授权；重新构建应用后请关闭再打开该开关，因为 ad-hoc 签名会变化。
+应用使用 ad-hoc 签名，未经 Apple 公证。第一次打开时如果 macOS 提示无法验证，请打开“系统设置” › “隐私与安全”，向下滚动并点击“仍要打开”。知识图谱检查需要在“系统设置” › “隐私与安全” › “完全磁盘访问权限”中授权；替换或重新构建应用后请关闭再打开该开关，因为 ad-hoc 签名会变化。
 
 ### 命令行
 
@@ -92,6 +102,6 @@ removemacai pro clean on
 
 ## 卸载
 
-在应用中点击“全部撤销”，或运行 `removemacai revert`，然后删除应用，或运行 `brew uninstall removemacai`。
+在应用中点击“全部撤销”，或运行 `removemacai revert`，然后删除应用（本分支没有 Homebrew 公式）。
 
 更多内容（完整功能列表、MDM 部署、iPhone 和 iPad 描述文件、工作原理）请看[英文说明](README.md)。遇到问题可以在 [Issues](https://github.com/omlahore/RemoveMacAI/issues) 里用中文反馈。

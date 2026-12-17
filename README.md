@@ -13,12 +13,12 @@
 
 English | [简体中文](README.zh-CN.md)
 
-> **Fork note:** This is an unofficial fork of [omlahore/RemoveMacAI](https://github.com/omlahore/RemoveMacAI) (MIT). In this fork the Pro features are unlocked without a license key or subscription. There are no prebuilt binaries here: [build from source](#install). If you want the official app and want to support the original author, use the upstream repository.
+> **Fork note:** This is an unofficial fork of [omlahore/RemoveMacAI](https://github.com/omlahore/RemoveMacAI) (MIT). In this fork the Pro features are unlocked without a license key or subscription. Prebuilt app bundles are attached to the [latest release](https://github.com/doxy35301-pixel/RemoveMacAI-free-pro/releases/latest), or you can [build from source](#build-from-source-this-fork). If you want the official app and want to support the original author, use the upstream repository.
 
 Turn off Apple Intelligence and delete its models. The app starts with just that. If you want to debloat further, it can also stop the analytics and ads, quiet the pop-ups, switch off other apps' background updaters and get disk space back. You see every change before it happens, and every change can be undone.
 
 <p align="center">
-  <b>Pro is unlocked in this fork.</b> No key or subscription is needed. <a href="#install">Build from source</a> to get the patched app.
+  <b>Pro is unlocked in this fork.</b> No key or subscription is needed. <a href="#download-the-app-this-fork">Download the latest app</a> or <a href="#build-from-source-this-fork">build from source</a>.
 </p>
 
 Built on [pared](https://github.com/4evy/pared) by 4evy, who did the hard work first: mapping Apple's asset service, the model sets and the settings keys the Apple Intelligence part relies on.
@@ -46,9 +46,19 @@ The upstream app still sells Pro; if you want to support the original author, se
 
 ## Install
 
+### Download the app (this fork)
+
+Prebuilt app bundles are on the [Releases](https://github.com/doxy35301-pixel/RemoveMacAI-free-pro/releases/latest) page. They are arm64 only and ad-hoc signed. Download the zip, then move the app into Applications:
+
+```sh
+unzip RemoveMacAI-*-arm64.zip
+ditto RemoveMacAI.app /Applications/RemoveMacAI.app
+open /Applications/RemoveMacAI.app
+```
+
 ### Build from source (this fork)
 
-This fork has no prebuilt binaries. Clone it and build the app:
+Clone the repository and build the app:
 
 ```sh
 git clone https://github.com/doxy35301-pixel/RemoveMacAI-free-pro.git
@@ -60,7 +70,7 @@ open /Applications/RemoveMacAI.app
 
 `tools/build-app.sh` runs `swift build -c release --arch arm64`, builds the icon and Info.plist, and ad-hoc signs the bundle. It builds with the Command Line Tools alone: `Sources/removemacai/StateShim.swift` provides a `LocalState` property wrapper so the app doesn't need the `SwiftUIMacros` compiler plugin that only ships with full Xcode.
 
-The app is ad-hoc signed and not notarized. If macOS refuses to open it the first time, open System Settings > Privacy & Security, scroll down and click Open Anyway. For the personal knowledge graph check, grant Full Disk Access in System Settings > Privacy & Security > Full Disk Access; after rebuilding the app, toggle it off and on again because the ad-hoc signature changes.
+The app is ad-hoc signed and not notarized. If macOS refuses to open it the first time, open System Settings > Privacy & Security, scroll down and click Open Anyway. For the personal knowledge graph check, grant Full Disk Access in System Settings > Privacy & Security > Full Disk Access; after replacing or rebuilding the app, toggle it off and on again because the ad-hoc signature changes.
 
 ### The command line
 
@@ -209,7 +219,7 @@ Apple silicon.
 
 ## Uninstall
 
-Run `removemacai revert` or click Undo Everything in the app, then delete the app or run `brew uninstall removemacai`.
+Run `removemacai revert` or click Undo Everything in the app, then delete the app. This fork has no Homebrew formula, so there is no `brew uninstall` step.
 
 ## Acknowledgements
 
