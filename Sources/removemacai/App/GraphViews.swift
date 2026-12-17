@@ -278,11 +278,6 @@ struct KnowledgeGraphHero: View {
         model.reviewing = true
       }
       .buttonStyle(.borderedProminent).controlSize(.large)
-    } else if Pro.forSale {
-      Link("Stop It with Pro", destination: Pro.buyURL(from: "app-knowledge-graph"))
-        .buttonStyle(.borderedProminent).controlSize(.large)
-      Text("$39 once. Pro deletes all of it and checks again every time you log in.")
-        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
     }
   }
 
@@ -321,37 +316,7 @@ struct KnowledgeGraphPrivacyRow: View {
         .padding(4)
         .frame(width: 112, height: 96)
         .background(RoundedRectangle(cornerRadius: 8).fill(Color(nsColor: .windowBackgroundColor)))
-      if Pro.unlocked {
-        TweakRow(tweak: tweak)
-      } else if info?.stopped == true {
-        VStack(alignment: .leading, spacing: 4) {
-          Text(L(tweak.title)).font(.headline)
-          Text("macOS isn't building a profile of you").font(.callout).foregroundStyle(.secondary)
-        }
-        Spacer(minLength: 8)
-      } else {
-        VStack(alignment: .leading, spacing: 4) {
-          HStack(spacing: 6) {
-            Text(L(tweak.title)).font(.headline)
-            Text("Pro").font(.caption.weight(.semibold)).foregroundStyle(.tint)
-              .padding(.horizontal, 6).padding(.vertical, 1)
-              .background(RoundedRectangle(cornerRadius: 5).fill(.tint.opacity(0.14)))
-          }
-          if let scan = info?.scan, !scan.isEmpty {
-            Text("Your Mac has logged \(scan.people.formatted()) people and \(scan.interactions.formatted()) conversations. This deletes them and keeps the list from growing back.")
-              .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-          } else {
-            Text(L(tweak.detail)).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-          }
-          Text("Siri and Spotlight will be worse at suggesting people and places. Undo lets macOS start logging again.")
-            .font(.caption).foregroundStyle(.tertiary).fixedSize(horizontal: false, vertical: true)
-        }
-        Spacer(minLength: 8)
-        if Pro.forSale {
-          Link("Stop It with Pro", destination: Pro.buyURL(from: "app-privacy-knowledge-graph"))
-            .buttonStyle(.borderedProminent)
-        }
-      }
+      TweakRow(tweak: tweak)
     }
     .padding(.vertical, 4)
     .task(id: model.graphRefresh) { info = await GraphInfo.load() }

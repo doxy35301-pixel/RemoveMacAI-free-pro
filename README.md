@@ -42,7 +42,7 @@ removemacai pro watch on
 removemacai pro clean on
 ```
 
-The upstream app still sells Pro; if you want to support the original author, see the [upstream repository](https://github.com/omlahore/RemoveMacAI). The license-key code is left in place but is not required here.
+The upstream app still sells Pro; if you want to support the original author, see the [upstream repository](https://github.com/omlahore/RemoveMacAI). The license-key, Polar checkout and purchase UI have been removed from this fork.
 
 ## Install
 
@@ -163,7 +163,7 @@ An unsupervised phone only honors the Siri and ChatGPT switches.
 - **Models** are removed through Apple's asset service, and the profile points their downloads at a folder that doesn't exist on Apple's own download server, so macOS can't fetch them again.
 - **Storage** cleanup moves files to the Trash, so they aren't gone until you empty it. Unavailable simulators and Time Machine local snapshots are deleted right away by `simctl` and `tmutil`.
 
-System Integrity Protection stays on, nothing under `/System` is modified, and RemoveMacAI collects no data. It makes no network requests, except to GitHub when you choose Check for Updates… or turn on the weekly check in the app. In this fork Polar is never contacted because Pro is unlocked without a key; the license-key code only calls Polar if you enter one manually.
+System Integrity Protection stays on, nothing under `/System` is modified, and RemoveMacAI collects no data. It makes no network requests, except to GitHub when you choose Check for Updates… or turn on the weekly check in the app. Polar is never contacted: Pro is unlocked in this fork and the license-key code has been removed.
 
 ## What it doesn't do
 

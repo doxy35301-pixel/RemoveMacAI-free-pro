@@ -32,13 +32,11 @@ let usage = """
     removemacai revert          undo everything RemoveMacAI changed
     removemacai app             open the RemoveMacAI app
 
-  Pro
+  Pro (unlocked in this build, no key needed)
     removemacai pro [status]              whether Pro is on, and what it does
-    removemacai pro activate <key>        unlock Pro on this Mac (asks Polar once)
     removemacai pro watch on|off          put settings back after macOS updates
     removemacai pro clean on [<names>]|off
                                           move files that rebuild themselves to the Trash every Sunday
-    removemacai pro deactivate            turn Pro off here, so the key works on another Mac
 
   """
 

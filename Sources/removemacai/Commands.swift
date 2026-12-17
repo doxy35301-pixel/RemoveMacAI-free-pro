@@ -43,7 +43,6 @@ enum Commands {
     if !reset.isEmpty {
       print(Term.yellow("!") + " The macOS update reset \(reset.count) of your settings. Put them back with: removemacai apply "
         + reset.map(\.id).joined(separator: " "))
-      if Pro.forSale { print(Term.dim("  Pro puts them back by itself after every macOS update: \(Pro.buyURL(from: "cli-update").absoluteString)")) }
     }
     if isOff() {
       print(Term.green("Apple Intelligence is off.") + Term.dim(" Undo with: \(undo)"))
@@ -80,8 +79,6 @@ enum Commands {
     print(Term.dim("  macOS builds this even with Apple Intelligence off, and has no setting to stop it."))
     if Pro.unlocked {
       print(Term.dim("  Stop it with: removemacai apply knowledge-graph"))
-    } else if Pro.forSale {
-      print(Term.dim("  Pro stops it and keeps it stopped after every restart: \(Pro.buyURL(from: "cli-knowledge-graph-scan").absoluteString)"))
     }
     return true
   }
@@ -223,7 +220,6 @@ enum Commands {
     print()
     if removalComplete {
       print(Term.green("Done.") + " " + offSummary)
-      proLine()
     } else {
       print(Term.yellow("Incomplete.") + " " + offSummary + " The profile remains installed; model removal is incomplete.")
     }
@@ -299,19 +295,6 @@ enum Commands {
   static func appInstall(undo: String?) -> String? {
     guard let undo, undo.hasSuffix(" -s revert") else { return nil }
     return undo.dropLast("revert".count) + "app"
-  }
-
-  static func proLine() {
-    if Pro.unlocked { return }
-    appLine()
-    if Pro.forSale && isatty(STDOUT_FILENO) == 0 {
-      print("Setting up several Macs? RemoveMacAI Pro Team keeps up to 10 of them set up for $99 a year: \(Pro.buyURL(from: "cli-unattended").absoluteString)")
-      return
-    }
-    if Pro.forSale {
-      print(Term.dim("Pro puts these settings back after every macOS update and cleans up weekly: \(Pro.buyURL(from: "cli-finished").absoluteString)"))
-    }
-    print(Term.dim("I make RemoveMacAI by myself. If it was useful, you can sponsor it: https://github.com/sponsors/omlahore"))
   }
 
   static func warnOldProfile() {

@@ -300,7 +300,7 @@ enum Engine {
       case .knowledgeGraph:
         // macOS turns it back on at every restart, so only Pro, which puts it back at login, offers it.
         guard Pro.unlocked else {
-          problems.append(String(localized: "Stopping the personal knowledge graph is part of Pro, because macOS turns it back on at every restart and Pro puts it back. Get Pro at \(Pro.buyURL(from: "cli-knowledge-graph").absoluteString)"))
+          problems.append(String(localized: "Stopping the personal knowledge graph is part of Pro."))
           continue
         }
         problems += KnowledgeGraph.apply()
