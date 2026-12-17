@@ -13,14 +13,12 @@
 
 English | [简体中文](README.zh-CN.md)
 
+> **Fork note:** This is an unofficial fork of [omlahore/RemoveMacAI](https://github.com/omlahore/RemoveMacAI) (MIT). In this fork the Pro features are unlocked without a license key or subscription. There are no prebuilt binaries here: [build from source](#install). If you want the official app and want to support the original author, use the upstream repository.
+
 Turn off Apple Intelligence and delete its models. The app starts with just that. If you want to debloat further, it can also stop the analytics and ads, quiet the pop-ups, switch off other apps' background updaters and get disk space back. You see every change before it happens, and every change can be undone.
 
 <p align="center">
-  <a href="https://github.com/omlahore/RemoveMacAI/releases/latest/download/RemoveMacAI.zip"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
-</p>
-
-<p align="center">
-  <a href="https://omlahore.github.io/RemoveMacAI/">omlahore.github.io/RemoveMacAI</a>
+  <b>Pro is unlocked in this fork.</b> No key or subscription is needed. <a href="#install">Build from source</a> to get the patched app.
 </p>
 
 Built on [pared](https://github.com/4evy/pared) by 4evy, who did the hard work first: mapping Apple's asset service, the model sets and the settings keys the Apple Intelligence part relies on.
@@ -36,43 +34,43 @@ Everything above stays free. Pro is for keeping a Mac the way you set it up:
 - After a macOS update, it puts back the settings the update reset, and tells you when the profile needs approving again because the update added Apple Intelligence features.
 - Every Sunday, it moves files that rebuild themselves to the Trash: Xcode build data and device support, iPhone and iPad updates, and old macOS installers. It only touches files you own, so it never asks for your password, and nothing is deleted until you empty the Trash.
 
-Pro is $39 once, $19 a year or $2.99 a month for up to three Macs, or $99 a year for a team of up to ten Macs, and you can [get a key here](https://buy.polar.sh/polar_cl_Z54NOJc9JPvxDO9zsGYEZIzKMtxZ4jj2YU1KO1126Dd?utm_source=readme). Activate it on the RemoveMacAI Pro page in the app, or with the command line:
+**In this fork Pro is unlocked by default.** `Pro.unlockedForAll` in `Sources/removemacai/Pro.swift` is `true`, so no license key, Polar checkout or subscription is needed. The Pro page in the app shows the toggles directly, and the command line works without activation:
 
 ```
-removemacai pro activate <key>
+removemacai pro status
 removemacai pro watch on
 removemacai pro clean on
 ```
 
-The key is checked with Polar once, when you activate it. A monthly key also asks you to press Confirm once a month, which checks it again. Apart from that Pro works offline, and `removemacai pro deactivate` frees the key for another Mac.
+The upstream app still sells Pro; if you want to support the original author, see the [upstream repository](https://github.com/omlahore/RemoveMacAI). The license-key code is left in place but is not required here.
 
 ## Install
 
-### The app
+### Build from source (this fork)
 
-Open Terminal (Applications > Utilities), paste this line and press Return:
+This fork has no prebuilt binaries. Clone it and build the app:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/omlahore/RemoveMacAI/main/install.sh | bash -s app
+git clone https://github.com/doxy35301-pixel/RemoveMacAI-free-pro.git
+cd RemoveMacAI-free-pro
+tools/build-app.sh
+ditto .build/RemoveMacAI.app /Applications/RemoveMacAI.app
+open /Applications/RemoveMacAI.app
 ```
 
-It downloads the latest release, checks its SHA-256 checksum, puts RemoveMacAI in Applications and opens it.
+`tools/build-app.sh` runs `swift build -c release --arch arm64`, builds the icon and Info.plist, and ad-hoc signs the bundle. It builds with the Command Line Tools alone: `Sources/removemacai/StateShim.swift` provides a `LocalState` property wrapper so the app doesn't need the `SwiftUIMacros` compiler plugin that only ships with full Xcode.
 
-To download it yourself instead, get `RemoveMacAI.zip` from the [latest release](https://github.com/omlahore/RemoveMacAI/releases/latest), unzip it and drag RemoveMacAI to Applications. The app is not notarized, so the first time you open it macOS says it can't verify it. Open System Settings > Privacy & Security, scroll down and click Open Anyway.
+The app is ad-hoc signed and not notarized. If macOS refuses to open it the first time, open System Settings > Privacy & Security, scroll down and click Open Anyway. For the personal knowledge graph check, grant Full Disk Access in System Settings > Privacy & Security > Full Disk Access; after rebuilding the app, toggle it off and on again because the ad-hoc signature changes.
 
 ### The command line
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/omlahore/RemoveMacAI/main/install.sh | bash
-```
-
-This runs the command-line version from a temporary folder and installs nothing. With Homebrew:
+The app bundle contains the same binary as the command line tool:
 
 ```sh
-brew install omlahore/tap/removemacai
+/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI pro status
 ```
 
-The app and the command line are the same program and share the same undo history. If you installed the app from the zip, choose RemoveMacAI > Install Command Line Tool… to get the `removemacai` command too.
+For development, `swift build` puts the binary at `.build/debug/removemacai`. There is no Homebrew tap for this fork; the upstream tap installs the unpatched upstream CLI.
 
 ## What it does
 
@@ -165,7 +163,7 @@ An unsupervised phone only honors the Siri and ChatGPT switches.
 - **Models** are removed through Apple's asset service, and the profile points their downloads at a folder that doesn't exist on Apple's own download server, so macOS can't fetch them again.
 - **Storage** cleanup moves files to the Trash, so they aren't gone until you empty it. Unavailable simulators and Time Machine local snapshots are deleted right away by `simctl` and `tmutil`.
 
-System Integrity Protection stays on, nothing under `/System` is modified, and RemoveMacAI collects no data. It makes no network requests, except to GitHub when you choose Check for Updates… or turn on the weekly check in the app, and to Polar when you activate a Pro key or confirm a monthly one.
+System Integrity Protection stays on, nothing under `/System` is modified, and RemoveMacAI collects no data. It makes no network requests, except to GitHub when you choose Check for Updates… or turn on the weekly check in the app. In this fork Polar is never contacted because Pro is unlocked without a key; the license-key code only calls Polar if you enter one manually.
 
 ## What it doesn't do
 
