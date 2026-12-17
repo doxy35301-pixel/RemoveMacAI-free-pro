@@ -46,6 +46,15 @@ The upstream app still sells Pro; if you want to support the original author, se
 
 ## Install
 
+### Homebrew (this fork)
+
+```sh
+brew tap doxy35301-pixel/tap
+brew install --cask remove-macai
+```
+
+The cask installs the app into Applications and links the bundled command line tool as `removemacai`. On Homebrew 7 or later, if Homebrew refuses to load the tap, run `brew trust --cask doxy35301-pixel/tap/remove-macai` first. If the upstream CLI formula `omlahore/tap/removemacai` is installed, run `brew uninstall removemacai` before installing this cask so both taps don't link the same command.
+
 ### Download the app (this fork)
 
 Prebuilt app bundles are on the [Releases](https://github.com/doxy35301-pixel/RemoveMacAI-free-pro/releases/latest) page. They are arm64 only and ad-hoc signed. Download the zip, then move the app into Applications:
@@ -80,7 +89,7 @@ The app bundle contains the same binary as the command line tool:
 /Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI pro status
 ```
 
-For development, `swift build` puts the binary at `.build/debug/removemacai`. There is no Homebrew tap for this fork; the upstream tap installs the unpatched upstream CLI.
+For development, `swift build` puts the binary at `.build/debug/removemacai`. This fork's tap installs the app cask and links the bundled CLI as `removemacai`; the upstream tap `omlahore/tap` installs the unpatched upstream CLI.
 
 ## What it does
 
@@ -219,7 +228,7 @@ Apple silicon.
 
 ## Uninstall
 
-Run `removemacai revert` or click Undo Everything in the app, then delete the app. This fork has no Homebrew formula, so there is no `brew uninstall` step.
+Run `removemacai revert` or click Undo Everything in the app, then delete the app. If you installed it with Homebrew, run `brew uninstall --cask remove-macai` instead (add `--zap` to remove the app's saved data too).
 
 ## Acknowledgements
 

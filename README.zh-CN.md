@@ -12,6 +12,15 @@
 
 ## 安装
 
+### Homebrew（本分支）
+
+```sh
+brew tap doxy35301-pixel/tap
+brew install --cask remove-macai
+```
+
+该 cask 会把应用安装到“应用程序”，并把内置命令行工具链接为 `removemacai`。在 Homebrew 7 及以上版本中，如果 Homebrew 拒绝加载该 tap，请先运行 `brew trust --cask doxy35301-pixel/tap/remove-macai`。如果已安装上游命令行公式 `omlahore/tap/removemacai`，请先运行 `brew uninstall removemacai`，避免两个 tap 链接同一个命令。
+
 ### 下载应用（本分支）
 
 预编译的应用包发布在 [Releases](https://github.com/doxy35301-pixel/RemoveMacAI-free-pro/releases/latest) 页面，仅支持 arm64，使用 ad-hoc 签名。下载 zip 后把应用移到“应用程序”：
@@ -46,7 +55,7 @@ open /Applications/RemoveMacAI.app
 /Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI pro status
 ```
 
-开发时 `swift build` 生成的程序位于 `.build/debug/removemacai`。本分支没有 Homebrew tap；上游 tap 安装的是未解锁的官方命令行版本。
+开发时 `swift build` 生成的程序位于 `.build/debug/removemacai`。本分支的 tap 安装应用 cask，并把内置命令行工具链接为 `removemacai`；上游 tap `omlahore/tap` 安装的是未解锁的官方命令行版本。
 
 ## 使用
 
@@ -109,7 +118,7 @@ removemacai pro clean on
 
 ## 卸载
 
-在应用中点击“全部撤销”，或运行 `removemacai revert`，然后删除应用（本分支没有 Homebrew 公式）。
+在应用中点击“全部撤销”，或运行 `removemacai revert`，然后删除应用。如果通过 Homebrew 安装，请运行 `brew uninstall --cask remove-macai`（加上 `--zap` 可同时删除应用保存的数据）。
 
 更多内容（完整功能列表、MDM 部署、iPhone 和 iPad 描述文件、工作原理）请看[英文说明](README.md)。遇到上游项目的问题，可以在[上游 Issues](https://github.com/omlahore/RemoveMacAI/issues) 里用中文反馈。
 
