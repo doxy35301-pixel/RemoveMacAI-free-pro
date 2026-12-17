@@ -98,10 +98,19 @@ removemacai pro clean on
 
 ## 系统要求
 
-搭载 Apple 芯片的 Mac，macOS 26 或 27。
+搭载 Apple 芯片的 Mac。
+
+| macOS | 状态 |
+|---|---|
+| 27 | 支持。本分支的发布版本在 27.3 上构建并测试。 |
+| 26 | 自上游 1.1.0 起可运行，上游主要在 27 上测试。 |
+| 15.1 及以上（Sequoia） | 上游仍在测试。15 上没有空间照片，因此不包含该功能。 |
+| 15.0 及更早 | 不支持，Apple Intelligence 从 15.1 才开始提供。 |
 
 ## 卸载
 
 在应用中点击“全部撤销”，或运行 `removemacai revert`，然后删除应用（本分支没有 Homebrew 公式）。
 
-更多内容（完整功能列表、MDM 部署、iPhone 和 iPad 描述文件、工作原理）请看[英文说明](README.md)。遇到问题可以在 [Issues](https://github.com/omlahore/RemoveMacAI/issues) 里用中文反馈。
+更多内容（完整功能列表、MDM 部署、iPhone 和 iPad 描述文件、工作原理）请看[英文说明](README.md)。遇到上游项目的问题，可以在[上游 Issues](https://github.com/omlahore/RemoveMacAI/issues) 里用中文反馈。
+
+RemoveMacAI 由 [Om Lahore](https://omlahore.github.io) 在上游维护。如果上游项目对你有帮助，可以在 GitHub 上[赞助原作者](https://github.com/sponsors/omlahore)。本分支没有单独的赞助渠道。

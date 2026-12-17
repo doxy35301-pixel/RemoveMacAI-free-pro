@@ -25,7 +25,7 @@ Built on [pared](https://github.com/4evy/pared) by 4evy, who did the hard work f
 
 [The Verge](https://www.theverge.com/ai-artificial-intelligence/1004672/mac-delete-apple-intelligence-ai-tool), [Ars Technica](https://arstechnica.com/apple/2026/10/command-line-tool-quickly-removes-apple-intelligence-from-macos-27/), [The Register](https://www.theregister.com/ai-and-ml/2026/10/05/get-rid-of-apples-ai-bloatware-and-reclaim-12-gb-of-storage-with-this-open-source-tool/5301213), [MacRumors](https://www.macrumors.com/2026/10/05/apple-intelligence-removal-tool-frees-mac-storage/), [AppleInsider](https://appleinsider.com/articles/26/10/05/dumb-down-your-mac-save-12gb-by-removing-apple-intelligence) and [Help Net Security](https://www.helpnetsecurity.com/2026/10/05/removemacai-turn-off-apple-intelligence/) have written about RemoveMacAI, and [Daring Fireball](https://daringfireball.net/linked/2026/10/06/cli-tool-removes-apple-intelligence-from-macos-27) linked to it.
 
-RemoveMacAI is free, and I make it on my own. If it helped you, you can [sponsor it on GitHub](https://github.com/sponsors/omlahore).
+RemoveMacAI is free and open source, made by Om Lahore. If it helped you, you can [sponsor the upstream project on GitHub](https://github.com/sponsors/omlahore).
 
 ## RemoveMacAI Pro
 
@@ -212,9 +212,9 @@ Apple silicon.
 
 | macOS | Status |
 |---|---|
-| 27 | Supported, tested on 27.0. On 27.0.1, use 0.2.3 or later. |
-| 26 | Runs since 1.1.0. Most of the testing has been on 27. |
-| 15.1 and later (Sequoia) | In testing, use [1.2.0-beta.1](https://github.com/omlahore/RemoveMacAI/releases/tag/v1.2.0-beta.1). Spatial Photos isn't on 15, so it's left out there. |
+| 27 | Supported. This fork's release was built and tested on 27.3. |
+| 26 | Runs since upstream 1.1.0. Most upstream testing has been on 27. |
+| 15.1 and later (Sequoia) | In testing upstream. Spatial Photos isn't on 15, so it's left out there. |
 | 15.0 and earlier | Not supported, Apple Intelligence starts in 15.1 |
 
 ## Uninstall
@@ -225,7 +225,7 @@ Run `removemacai revert` or click Undo Everything in the app, then delete the ap
 
 The Apple Intelligence part of RemoveMacAI is built on [pared](https://github.com/4evy/pared), a complete working tool by 4evy that first mapped the asset service, the model sets and several of the settings keys. Its license is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-## Contributors
+## Upstream contributors
 
 Thanks to everyone who has sent fixes, features, bug reports and testing.
 
@@ -235,7 +235,7 @@ Thanks to everyone who has sent fixes, features, bug reports and testing.
 
 Made with [contrib.rocks](https://contrib.rocks).
 
-## Star history
+## Upstream star history
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/omlahore/RemoveMacAI/stars/stars-dark.svg" />
@@ -244,11 +244,11 @@ Made with [contrib.rocks](https://contrib.rocks).
 
 ## Support
 
-If RemoveMacAI is useful to you, you can [sponsor it on GitHub](https://github.com/sponsors/omlahore). If your company uses it, the company tier puts your logo here.
+RemoveMacAI is maintained upstream by Om Lahore. If the upstream project is useful to you, you can [sponsor its author on GitHub](https://github.com/sponsors/omlahore). This fork has no separate sponsorship.
 
-## Author
+## Original author
 
-I'm [Om Lahore](https://omlahore.github.io) and I'm available for work, both full-time roles and freelance projects like macOS apps, Claude Code setup for teams, and AWS and CI/CD. You can reach me at omlahorey@gmail.com or on [LinkedIn](https://linkedin.com/in/om-lahorey).
+RemoveMacAI was created by [Om Lahore](https://omlahore.github.io), who is available for work, both full-time roles and freelance projects like macOS apps, Claude Code setup for teams, and AWS and CI/CD. You can reach him at omlahorey@gmail.com or on [LinkedIn](https://linkedin.com/in/om-lahorey).
 
 ## License
 
