@@ -3,7 +3,7 @@ import SwiftUI
 
 struct RemoveMacAIApp: App {
   @NSApplicationDelegateAdaptor private var delegate: AppDelegate
-  @State private var model = AppModel()
+  @LocalState private var model = AppModel()
 
   var body: some Scene {
     Window("RemoveMacAI", id: "main") {

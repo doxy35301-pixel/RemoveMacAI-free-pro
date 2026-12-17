@@ -5,8 +5,8 @@ import SwiftUI
 
 struct OverviewView: View {
   @Environment(AppModel.self) private var model
-  @State private var graph: GraphInfo?
-  @State private var graphLoads = 0
+  @LocalState private var graph: GraphInfo?
+  @LocalState private var graphLoads = 0
 
   /// Apple Intelligence is off and nothing is left to do, so it gets one line, not the big card.
   var quietStatus: Bool { model.currentAI?.isEmpty == true && model.leftoverBytes == 0 && !model.loadingModels }
@@ -532,7 +532,7 @@ struct TweakRow: View {
 
 struct BackgroundView: View {
   @Environment(AppModel.self) private var model
-  @State private var trashing: BackgroundItem?
+  @LocalState private var trashing: BackgroundItem?
 
   var body: some View {
     Form {
@@ -603,7 +603,7 @@ struct BackgroundView: View {
 
 struct StorageView: View {
   @Environment(AppModel.self) private var model
-  @State private var confirming = false
+  @LocalState private var confirming = false
 
   /// Selected items that are deleted right away instead of going to the Trash.
   var permanentChosen: [String] {
@@ -709,7 +709,7 @@ struct StorageView: View {
 
 struct ChangesView: View {
   @Environment(AppModel.self) private var model
-  @State private var confirming = false
+  @LocalState private var confirming = false
 
   var body: some View {
     Form {

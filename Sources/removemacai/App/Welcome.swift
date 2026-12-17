@@ -6,7 +6,7 @@ import SwiftUI
 struct WelcomeSheet: View {
   @Environment(AppModel.self) private var model
   @Environment(\.openURL) private var openURL
-  @State private var start: Start = .appleIntelligence
+  @LocalState private var start: Start = .appleIntelligence
 
   enum Start: CaseIterable, Identifiable {
     case appleIntelligence, recommended, own

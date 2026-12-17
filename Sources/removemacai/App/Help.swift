@@ -6,7 +6,7 @@ import SwiftUI
 struct InfoButton: View {
   let title: String
   let text: String
-  @State private var shown = false
+  @LocalState private var shown = false
 
   var body: some View {
     Button { shown.toggle() } label: {
@@ -143,7 +143,7 @@ struct SafetyCard: View {
 /// screenshot, so it stays sharp and follows light and dark mode.
 struct SettingsGuide: View {
   var remove = false
-  @State private var pulse = false
+  @LocalState private var pulse = false
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {

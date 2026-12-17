@@ -615,7 +615,7 @@ func selfTest() -> Bool {
     check(Pro.drifted(journaled: [graph.id], state: { _ in .notApplied }).isEmpty,
       "without Pro the knowledge graph isn't offered back after an update")
   }
-  if getuid() != 0, let local = Tweaks.all.first(where: { !$0.inProfile && $0.changes != [.knowledgeGraph] }) {
+  if !Pro.unlockedForAll, getuid() != 0, let local = Tweaks.all.first(where: { !$0.inProfile && $0.changes != [.knowledgeGraph] }) {
     let realFolder = Engine.folder
     Engine.folder = FileManager.default.temporaryDirectory.appendingPathComponent("removemacai-selftest-\(UUID().uuidString)")
     defer {

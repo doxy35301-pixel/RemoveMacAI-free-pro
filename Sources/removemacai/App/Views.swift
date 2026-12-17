@@ -143,8 +143,8 @@ struct PendingBar: View {
 
 struct ReviewSheet: View {
   @Environment(AppModel.self) private var model
-  @State private var plan: Plan?
-  @State private var showCommands = false
+  @LocalState private var plan: Plan?
+  @LocalState private var showCommands = false
 
   var changeCount: Int {
     guard let plan else { return 0 }
@@ -330,8 +330,8 @@ struct RunSheet: View {
 struct ApproveProfileView: View {
   @Environment(AppModel.self) private var model
   let remove: Bool
-  @State private var showContents = false
-  @State private var showTrouble = false
+  @LocalState private var showContents = false
+  @LocalState private var showTrouble = false
 
   var body: some View {
     VStack(alignment: .leading, spacing: 18) {

@@ -1,19 +1,19 @@
 import SwiftUI
 
 struct ProView: View {
-  @State private var state = Pro.load()
-  @State private var key = ""
-  @State private var busy = false
-  @State private var problem: String?
-  @State private var cleanable: Int64 = 0
+  @LocalState private var state = Pro.load()
+  @LocalState private var key = ""
+  @LocalState private var busy = false
+  @LocalState private var problem: String?
+  @LocalState private var cleanable: Int64 = 0
 
   var body: some View {
     Group {
-      if state.key == nil && Pro.forSale { sales } else { form }
+      if state.key == nil && Pro.forSale && !Pro.unlockedForAll { sales } else { form }
     }
     .navigationTitle("RemoveMacAI Pro")
     .task {
-      guard state.key == nil, Pro.forSale else { return }
+      guard state.key == nil, Pro.forSale, !Pro.unlockedForAll else { return }
       cleanable = await Task.detached { Pro.sweepable(Pro.cleanable).reduce(0) { $0 + $1.bytes } }.value
     }
   }
@@ -132,7 +132,7 @@ struct ProView: View {
         Text("Pro keeps your Mac the way you set it up. After a macOS update it puts back the settings the update reset, and every Sunday it moves files that rebuild themselves to the Trash.")
           .foregroundStyle(.secondary)
           .fixedSize(horizontal: false, vertical: true)
-        if state.key == nil && Pro.forSale {
+        if state.key == nil && Pro.forSale && !Pro.unlockedForAll {
           if cleanable >= 500_000_000 {
             Text("This Mac has \(Term.size(cleanable)) of those files right now.").bold()
           }
@@ -145,7 +145,7 @@ struct ProView: View {
           }
         }
       }
-      if state.key == nil {
+      if state.key == nil && !Pro.unlockedForAll {
         Section("License") {
           if Pro.forSale {
             HStack {
@@ -191,14 +191,16 @@ struct ProView: View {
           if let date = state.confirmBy {
             LabeledContent("Confirm again by", value: date.formatted(date: .abbreviated, time: .omitted))
           }
-          Button("Deactivate on This Mac") {
-            busy = true
-            Task.detached {
-              let error = Pro.deactivate()
-              await MainActor.run { finish(error?.localizedDescription) }
+          if state.key != nil {
+            Button("Deactivate on This Mac") {
+              busy = true
+              Task.detached {
+                let error = Pro.deactivate()
+                await MainActor.run { finish(error?.localizedDescription) }
+              }
             }
+            .disabled(busy)
           }
-          .disabled(busy)
         }
       }
       if let problem {

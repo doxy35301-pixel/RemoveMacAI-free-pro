@@ -313,7 +313,7 @@ struct DotGrid: View {
 struct KnowledgeGraphPrivacyRow: View {
   @Environment(AppModel.self) private var model
   let tweak: Tweak
-  @State private var info: GraphInfo?
+  @LocalState private var info: GraphInfo?
 
   var body: some View {
     HStack(alignment: .center, spacing: 16) {

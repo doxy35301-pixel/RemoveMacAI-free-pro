@@ -16,6 +16,10 @@ enum Pro {
   }
   static var forSale: Bool { !organizationID.isEmpty }
 
+  /// Local build: Pro is unlocked on this Mac without a Polar license key.
+  /// The license activation code below is kept as it was, but nothing checks it.
+  static let unlockedForAll = true
+
   /// Keys from the monthly plan. Polar revokes them when the subscription
   /// ends, so they ask to be confirmed every month.
   static let monthlyBenefitID = "da802b97-7e34-4409-bf73-e0c121228707"
@@ -63,7 +67,7 @@ enum Pro {
     if let data = try? JSONEncoder().encode(state) { try? data.write(to: url, options: .atomic) }
   }
 
-  static var unlocked: Bool { load().on() }
+  static var unlocked: Bool { unlockedForAll || load().on() }
 
   // MARK: license
 
@@ -271,7 +275,7 @@ enum Pro {
   /// Without Pro, the settings a macOS update reset, once per update.
   static func resetByUpdate(state tweakState: (Tweak) -> TweakState) -> [Tweak] {
     var state = load()
-    guard getuid() != 0, !state.on(), state.lastBuild != build else { return [] }
+    guard getuid() != 0, !unlocked, state.lastBuild != build else { return [] }
     let first = state.lastBuild == nil
     state.lastBuild = build
     save(state)
@@ -302,7 +306,7 @@ enum Pro {
   /// says when the profile needs approving again.
   static func check() {
     var state = load()
-    guard state.on() else { return }
+    guard unlocked else { return }
     defer { keepKnowledgeGraph() }
     guard state.watch, state.lastBuild != build else { return }
     let first = state.lastBuild == nil
@@ -346,7 +350,7 @@ enum Pro {
   /// Runs every Sunday: moves the chosen items to the Trash.
   static func sweep() {
     let state = load()
-    guard state.on(), !state.weeklyClean.isEmpty else { return }
+    guard unlocked, !state.weeklyClean.isEmpty else { return }
     let items = sweepable(state.weeklyClean)
     guard !items.isEmpty else { return }
     let result = Storage.clean(items)
@@ -414,6 +418,12 @@ enum Pro {
 
   static func status() {
     let state = load()
+    if unlockedForAll {
+      print(Term.green("RemoveMacAI Pro is on."))
+      print("  After macOS updates:  " + (state.watch ? Term.green("puts settings back") : Term.dim("off")))
+      print("  Weekly clean-up:      " + (state.weeklyClean.isEmpty ? Term.dim("off") : Term.green(state.weeklyClean.joined(separator: ", "))))
+      return
+    }
     guard state.key != nil else {
       print("RemoveMacAI Pro is off.")
       print("Pro puts back the settings a macOS update resets, and moves files that rebuild themselves to the Trash every week.")
