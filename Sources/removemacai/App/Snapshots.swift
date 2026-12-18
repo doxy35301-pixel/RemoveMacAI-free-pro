@@ -6,6 +6,13 @@
   @MainActor
   enum Snapshots {
     static func run(into dir: String) {
+      // Point the knowledge graph at a fixture folder so screenshots don't
+      // depend on the Mac they were taken on (or on Full Disk Access).
+      let graphFixture = ProcessInfo.processInfo.environment["REMOVEMACAI_SNAPSHOTS_GRAPH"]
+      if let graphFixture {
+        KnowledgeGraph.folder = graphFixture + "/IntelligencePlatform"
+        KnowledgeGraph.entities = graphFixture + "/IntelligencePlatform.Entity.sqlite3"
+      }
       let pages: [(String, Page)] =
         [("overview", .overview), ("intelligence", .intelligence)]
         + TweakGroup.allCases.map { ($0.rawValue, Page.group($0)) }
@@ -18,7 +25,8 @@
         guard let model = AppModel.shared else { return }
         model.showingWelcome = false
         model.showMoreTools = false
-        try? await Task.sleep(nanoseconds: 800_000_000)
+        if graphFixture != nil { model.reload(resetChoices: false) }
+        try? await Task.sleep(nanoseconds: 1_200_000_000)
         save("overview-lite", dir)
         model.showMoreTools = true
         model.scan()

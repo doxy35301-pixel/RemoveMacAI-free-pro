@@ -42,6 +42,13 @@ removemacai pro watch on
 removemacai pro clean on
 ```
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/pro-dark.webp">
+    <img src="docs/screens/pro-light.webp" alt="RemoveMacAI Pro unlocked in this fork without a license key" width="840">
+  </picture>
+</p>
+
 The upstream app still sells Pro; if you want to support the original author, see the [upstream repository](https://github.com/omlahore/RemoveMacAI). The license-key, Polar checkout and purchase UI have been removed from this fork.
 
 ## Install
@@ -147,7 +154,7 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 Tab completion for zsh, bash and fish is in [completions](completions). Each script says where it goes.
 
 <p align="center">
-  <img src="docs/terminal.gif" alt="RemoveMacAI turning off Apple Intelligence in Terminal" width="840">
+  <img src="docs/terminal.gif" alt="RemoveMacAI in Terminal: Pro is on and Apple Intelligence is off" width="840">
 </p>
 
 <p align="center"><a href="docs/demo.mp4">Demo video</a></p>
