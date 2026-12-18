@@ -46,8 +46,6 @@
 "All done" = "全部完成";
 "Finished, with a few problems" = "已完成，但存在一些问题";
 "Deleted %@ of Apple Intelligence models. macOS clears the files on its own schedule, so Storage settings may show the old size for a while." = "已删除 %@ 的 Apple Intelligence 模型。macOS 会按自己的安排清除文件，因此“储存空间”设置可能在一段时间内仍显示旧的大小。";
-"I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub." = "我利用业余时间独自开发 RemoveMacAI。如果它对你有帮助，你可以在 GitHub 上赞助它。";
-"Sponsor on GitHub" = "在 GitHub 上赞助";
 "Changed your mind? Undo in the sidebar puts everything back." = "改主意了？侧边栏中的“撤销”会恢复一切。";
 "See What Changed" = "查看更改内容";
 "Done" = "完成";
@@ -452,7 +450,7 @@
 "macOS kept some files out of reach. Full Disk Access can let RemoveMacAI move them." = "macOS 阻止了对部分文件的访问。授予“完全磁盘访问权限”后，RemoveMacAI 或可移动这些文件。";
 "Open Full Disk Access Settings" = "打开“完全磁盘访问权限”设置";
 
-/* RemoveMacAI Pro and sponsoring */
+/* RemoveMacAI Pro */
 "Pro keeps your Mac the way you set it up. After a macOS update it puts back the settings the update reset, and every Sunday it moves files that rebuild themselves to the Trash." = "Pro 会让你的 Mac 保持你设置好的样子。macOS 更新后，它会恢复被更新重置的设置；每个星期日，它会把能自行重建的文件移到废纸篓。";
 "Keep It That Way" = "保持现状";
 "Put settings back after macOS updates" = "macOS 更新后恢复设置";
@@ -463,7 +461,6 @@
 "Some didn't change. Open RemoveMacAI to see them." = "有些设置未能更改。打开 RemoveMacAI 查看。";
 "This macOS has Apple Intelligence features the profile doesn't cover yet. Open RemoveMacAI to turn them off." = "此 macOS 有描述文件尚未涵盖的 Apple Intelligence 功能。打开 RemoveMacAI 将其关闭。";
 "Moved %@ of files that rebuild themselves to the Trash. Empty the Trash to free the space." = "已将 %@ 能自行重建的文件移到废纸篓。清倒废纸篓即可释放空间。";
-"Sponsor RemoveMacAI" = "赞助 RemoveMacAI";
 "RemoveMacAI Pro" = "RemoveMacAI Pro";
 "The macOS update reset %lld of your settings" = "macOS 更新重置了你的 %lld 项设置";
 "Put Them Back" = "恢复设置";

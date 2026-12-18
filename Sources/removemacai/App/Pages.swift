@@ -670,12 +670,7 @@ struct StorageView: View {
         Section {
           HStack {
             if let message = model.cleanMessage {
-              VStack(alignment: .leading, spacing: 4) {
-                Text(message).foregroundStyle(.secondary)
-                if model.cleanThanks {
-                  Link("Sponsor on GitHub", destination: URL(string: "https://github.com/sponsors/omlahore")!)
-                }
-              }
+              Text(message).foregroundStyle(.secondary)
             } else {
               Text(model.storageChosen.isEmpty ? "Nothing selected" : "Selected: \(UISize.of(model.chosenBytes))").monospacedDigit()
             }

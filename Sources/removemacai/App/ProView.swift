@@ -28,12 +28,6 @@ struct ProView: View {
       if let problem {
         Section { Text(problem).foregroundStyle(.orange).textSelection(.enabled) }
       }
-      Section {
-        Text("I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub.")
-          .foregroundStyle(.secondary)
-          .fixedSize(horizontal: false, vertical: true)
-        Link("Sponsor on GitHub", destination: URL(string: "https://github.com/sponsors/omlahore")!)
-      }
     }
     .formStyle(.grouped)
     .navigationTitle("RemoveMacAI Pro")

@@ -31,8 +31,6 @@ struct RemoveMacAIApp: App {
         Divider()
         Link("RemoveMacAI on GitHub", destination: URL(string: "https://github.com/doxy35301-pixel/RemoveMacAI-free-pro")!)
         Link("Report a Problem", destination: URL(string: "https://github.com/doxy35301-pixel/RemoveMacAI-free-pro/issues/new/choose")!)
-        Divider()
-        Link("Sponsor RemoveMacAI", destination: URL(string: "https://github.com/sponsors/omlahore")!)
       }
     }
   }
