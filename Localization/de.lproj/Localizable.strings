@@ -522,3 +522,4 @@
 "macOS will warn that the app could read all your files. It only reads the knowledge graph's own files." = "macOS warnt, dass die App alle deine Dateien lesen könnte. Sie liest nur die Dateien des Wissensgraphen.";
 "Pro is unlocked in this build. No license key or subscription is needed." = "Pro ist in diesem Build freigeschaltet. Kein Lizenzschlüssel und kein Abo nötig.";
 "Stopping the personal knowledge graph is part of Pro." = "Den persönlichen Wissensgraphen zu stoppen ist Teil von Pro.";
+"%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "%1$lld von %2$lld Funktionen sind hier eingeschaltet, also bleiben sie samt ihren Modellen an. Schalte die aus, die du nicht nutzt.";

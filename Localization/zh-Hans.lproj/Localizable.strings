@@ -519,3 +519,4 @@
 "macOS will warn that the app could read all your files. It only reads the knowledge graph's own files." = "macOS 会警告该 App 可以读取你的所有文件。它只读取知识图谱自己的文件。";
 "Pro is unlocked in this build. No license key or subscription is needed." = "此版本已解锁 Pro，无需许可证密钥或订阅。";
 "Stopping the personal knowledge graph is part of Pro." = "停止个人知识图谱是 Pro 的功能之一。";
+"%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "这里开启了 %2$lld 项中的 %1$lld 项功能，它们会连同模型一起保留。请关闭你不用的功能。";

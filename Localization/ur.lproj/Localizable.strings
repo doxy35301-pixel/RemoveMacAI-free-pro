@@ -522,3 +522,4 @@
 "macOS will warn that the app could read all your files. It only reads the knowledge graph's own files." = "macOS خبردار کرے گا کہ ایپ آپ کی تمام فائلیں پڑھ سکتی ہے۔ یہ صرف نالج گراف کی اپنی فائلیں پڑھتی ہے۔";
 "Pro is unlocked in this build. No license key or subscription is needed." = "اس بلڈ میں Pro غیر مقفل ہے۔ کسی لائسنس کلید یا سبسکرپشن کی ضرورت نہیں۔";
 "Stopping the personal knowledge graph is part of Pro." = "ذاتی نالج گراف کو روکنا Pro کا حصہ ہے۔";
+"%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "یہاں %2$lld میں سے %1$lld فیچرز آن ہیں، اس لیے وہ اپنے ماڈلز کے ساتھ آن رہیں گے۔ جو آپ استعمال نہیں کرتے انہیں بند کریں۔";

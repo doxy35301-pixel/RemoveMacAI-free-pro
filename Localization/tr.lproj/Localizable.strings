@@ -521,3 +521,4 @@
 "macOS will warn that the app could read all your files. It only reads the knowledge graph's own files." = "macOS, uygulamanın tüm dosyalarını okuyabileceği uyarısını verecek. Uygulama yalnızca bilgi grafiğinin dosyalarını okur.";
 "Pro is unlocked in this build. No license key or subscription is needed." = "Bu derlemede Pro açıktır. Lisans anahtarı veya abonelik gerekmez.";
 "Stopping the personal knowledge graph is part of Pro." = "Kişisel bilgi grafiğini durdurmak Pro'nun bir parçasıdır.";
+"%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "Burada %2$lld özellikten %1$lld tanesi açık, bu yüzden modelleriyle birlikte açık kalıyorlar. Kullanmadıklarınızı kapatın.";

@@ -521,3 +521,4 @@
 "macOS will warn that the app could read all your files. It only reads the knowledge graph's own files." = "macOS は、このアプリがすべてのファイルを読めると警告します。読むのはナレッジグラフのファイルだけです。";
 "Pro is unlocked in this build. No license key or subscription is needed." = "このビルドでは Pro が解放されています。ライセンスキーやサブスクリプションは不要です。";
 "Stopping the personal knowledge graph is part of Pro." = "個人的なナレッジグラフを停止するのは Pro の機能です。";
+"%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "%2$lld 個中 %1$lld 個の機能がここでオンになっているため、モデルと一緒に残ります。使わない機能はオフにしてください。";
