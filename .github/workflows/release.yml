@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag, for example v1.4.0-fork.1"
+        description: "Release tag, for example v1.4.0-fork.3"
         required: true
         type: string
 
@@ -34,6 +34,9 @@ jobs:
           ditto -c -k --norsrc --noextattr --keepParent .build/RemoveMacAI.app "dist/RemoveMacAI-${version}-arm64.zip"
           cd dist
           shasum -a 256 removemacai-darwin-arm64.tar.gz "RemoveMacAI-${version}-arm64.zip" > SHA256SUMS.txt
+          for f in removemacai-darwin-arm64.tar.gz "RemoveMacAI-${version}-arm64.zip"; do
+            shasum -a 256 "$f" > "$f.sha256"
+          done
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v4
         with:
@@ -44,10 +47,8 @@ jobs:
         run: |
           version="${RELEASE_TAG#v}"
           {
-            echo "Fork build with Pro unlocked. No license key, Polar checkout or subscription is needed."
+            echo "Fork build with Pro unlocked. No license key or subscription is needed."
             echo
             echo "See [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md) for what changed in RemoveMacAI."
-            echo
-            echo "If the upstream project is useful to you, you can [sponsor its author on GitHub](https://github.com/sponsors/omlahore)."
           } > notes.md
           gh release create "$RELEASE_TAG" dist/* --title "RemoveMacAI ${version} (fork build)" --notes-file notes.md --target "$GITHUB_SHA"
