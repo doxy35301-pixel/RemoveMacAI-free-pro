@@ -1,7 +1,39 @@
 # Changelog
 
+## 1.5.0-fork.1
+
+- Synced with upstream 1.5.0: a new design in light and dark, a knowledge graph page, counts of the conversations macOS logged, cancelling a run while it works, and background checks and scans.
+- Pro stays unlocked in this fork, so the Pro page shows its two toggles instead of plans, a license key or a Buy button.
+- The Polar purchase links, license activation and sponsor prompts are not in this build. In-app GitHub links point at this fork.
+- Built and tested on macOS 27.3.
+
+## 1.5.0
+
+- The whole app has a new design, in light and dark.
+- Overview shows how many conversations macOS has logged and which apps they came from. Bigger blocks mean more conversations.
+- The knowledge graph has its own page in the sidebar.
+- If RemoveMacAI can't read part of the knowledge graph, it says so.
+- You can cancel while RemoveMacAI is making changes. It finishes the step it's on first.
+- The first screen is shorter. It says Apple Intelligence is on and has one button to turn it off.
+- RemoveMacAI Pro shows the prices next to the Buy button.
+- Checking your settings and scanning storage now happen in the background, so the window doesn't freeze.
+- New for companies: a [monthly check of up to 25 Macs](https://omlahore.github.io/RemoveMacAI/teams.html).
+
+## 1.4.2
+
+- If a setting can't be put back, Undo now keeps it in the list so you can try again.
+- A change that failed or that you cancelled no longer shows up in Undo.
+- RemoveMacAI won't change anything if it can't save its undo history first.
+- If Pro can't put a setting back after a macOS update, it tries again at the next login.
+- The installer checks the new app before it replaces the old one, and keeps the old one if something goes wrong.
+- Storage only counts what it really moved to the Trash.
+- If your Pro subscription is paused, the app now shows a button to confirm it instead of asking you to buy it again.
+- The knowledge graph numbers update when you come back to the app.
+- Error messages about updates are now translated.
+
 ## 1.4.1
 
+- RemoveMacAI is now signed with an Apple Developer ID and notarized by Apple, so macOS doesn't stop you the first time you open it. If you're updating, macOS may ask for Full Disk Access one more time.
 - On the Apple Intelligence page, a warning shows when half or more of the features are switched on under "Keep anything you use". A switch that's on there keeps the feature, which is the opposite of the rest of the app (#127).
 
 ## 1.4.0

@@ -11,7 +11,9 @@ English | [简体中文](README.zh-CN.md)
 
 > **Fork note:** This is an unofficial fork of [omlahore/RemoveMacAI](https://github.com/omlahore/RemoveMacAI) (MIT). In this fork the Pro features are unlocked without a license key or subscription. Prebuilt app bundles are attached to the [latest release](https://github.com/doxy35301-pixel/RemoveMacAI-free-pro/releases/latest), or you can [build from source](#build-from-source-this-fork). If you want the official app and want to support the original author, use the upstream repository.
 
-Turn off Apple Intelligence and delete its models. The app starts with just that. If you want to debloat further, it can also stop the analytics and ads, quiet the pop-ups, switch off other apps' background updaters and get disk space back. You see every change before it happens, and every change can be undone.
+Turn off Apple Intelligence and delete its models. The app starts with just that. If you want to debloat further, it can also stop the analytics and ads, quiet the pop-ups, switch off other apps' background updaters and get disk space back. You see every change before it happens. Settings can be restored. Storage cleanup deletes snapshots and unavailable simulators right away.
+
+This release is synced with upstream 1.5.0: the app has a new design in light and dark, the knowledge graph has its own page with counts of what macOS logged, changes can be cancelled while they run, and checking settings and scanning storage happen in the background.
 
 <p align="center">
   <b>Pro is unlocked in this fork.</b> No key or subscription is needed. <a href="#download-the-app-this-fork">Download the latest app</a> or <a href="#build-from-source-this-fork">build from source</a>.
@@ -108,7 +110,7 @@ The app opens on Apple Intelligence alone. **Show More Tools** in the sidebar br
 | Section | What you can turn off or change |
 |---|---|
 | Apple Intelligence | Siri, Writing Tools, Genmoji, Image Playground, ChatGPT, summaries in Mail, Messages, Safari, Notes and notifications, inline predictions, Spatial Photos, Photos Clean Up, Xcode predictive completion. The models are deleted and blocked from downloading again. Keep any feature you use. |
-| Privacy | Mac Analytics, personalized ads, Improve Siri and Dictation, Improve Search, Spotlight internet results, Look Up suggestions, Safari search suggestions, Game Center, the personal knowledge graph |
+| Privacy | Mac Analytics, personalized ads, Improve Siri and Dictation, Improve Search, Spotlight internet results, Look Up suggestions, Safari search suggestions, Game Center, the personal knowledge graph. Counting the graph is free; stopping it is part of Pro, which is unlocked in this fork. |
 | Annoyances | Clicking the wallpaper hiding every window, desktop widgets, the media keys, all Music launches (including AirPods; opt-in), iPhone Mirroring |
 | Apple apps | Apple Music in the Music app, the Book Store, unused Apple apps in the Dock |
 | Finder | File extensions, hidden files, the path and status bars, folders first, searching the current folder, the extension warning, `.DS_Store` files on network drives, emptying the Trash after 30 days, saving to your Mac instead of iCloud, the Library folder |
@@ -220,13 +222,13 @@ The features listed above, apps that use Apple's on-device models (the Foundatio
 
 ## Requirements
 
-Apple silicon.
+macOS 15.1 or later on Apple silicon.
 
 | macOS | Status |
 |---|---|
 | 27 | Supported. This fork's release was built and tested on 27.3. |
 | 26 | Runs since upstream 1.1.0. Most upstream testing has been on 27. |
-| 15.1 and later (Sequoia) | In testing upstream. Spatial Photos isn't on 15, so it's left out there. |
+| 15.1 and later (Sequoia) | Supported since 1.2.0. Spatial Photos isn't on 15, so it's left out there. |
 | 15.0 and earlier | Not supported, Apple Intelligence starts in 15.1 |
 
 ## Uninstall

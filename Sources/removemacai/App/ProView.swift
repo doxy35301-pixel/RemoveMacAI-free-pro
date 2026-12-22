@@ -1,7 +1,9 @@
 import SwiftUI
 
 struct ProView: View {
-  @LocalState private var state = Pro.load()
+  @Environment(AppModel.self) private var model
+  @LocalState private var state = Pro.State()
+  @LocalState private var busy = false
   @LocalState private var problem: String?
 
   var body: some View {
@@ -18,23 +20,34 @@ struct ProView: View {
         Toggle("Put settings back after macOS updates", isOn: Binding(
           get: { state.watch },
           set: { on in change { Pro.setWatch(on) } }))
+          .disabled(busy)
         Toggle("Clean up every Sunday", isOn: Binding(
           get: { !state.weeklyClean.isEmpty },
           set: { on in change { Pro.setWeeklyClean(on ? Pro.cleanable : []) } }))
+          .disabled(busy)
         Text("The clean-up moves Xcode build data and device support, iPhone and iPad updates, and old macOS installers to the Trash. It never asks for your password.")
           .font(.caption).foregroundStyle(.secondary)
           .fixedSize(horizontal: false, vertical: true)
       }
       if let problem {
-        Section { Text(problem).foregroundStyle(.orange).textSelection(.enabled) }
+        Section { Text(problem).foregroundStyle(AppStyle.warning).textSelection(.enabled) }
       }
     }
-    .formStyle(.grouped)
-    .navigationTitle("RemoveMacAI Pro")
+    .pageForm("RemoveMacAI Pro")
+    .task(id: model.proState) { state = model.proState }
   }
 
-  func change(_ body: () -> String?) {
-    problem = body()
-    state = Pro.load()
+  func change(_ body: @escaping @Sendable () -> String?) {
+    guard !SampleMode.active else { return }
+    busy = true
+    Task.detached {
+      let error = body()
+      await MainActor.run {
+        busy = false
+        problem = error.map(localizedMessage)
+        state = Pro.load()
+        model.cachedPro = state
+      }
+    }
   }
 }
